@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bwakw2lsfurk1"]
+
+[ext_resource type="Script" uid="uid://csra2xl6cdkgu" path="res://src/province_parameter.gd" id="1_h2nqj"]
+[ext_resource type="FontFile" uid="uid://cnqxupbdsufsb" path="res://resource/fonts/Segoe UI Italic.ttf" id="1_q844v"]
+
+[node name="ProvinceParameter" type="Panel" unique_id=1113066272]
+custom_minimum_size = Vector2(208, 32)
+custom_maximum_size = Vector2(208, -1)
+offset_right = 208.0
+offset_bottom = 32.0
+script = ExtResource("1_h2nqj")
+key = "name"
+
+[node name="Label" type="Label" parent="." unique_id=1939627054]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 64.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_q844v")
+theme_override_font_sizes/font_size = 12
+text = "Name ..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=72175384]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -144.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_q844v")
+theme_override_font_sizes/font_size = 12
+placeholder_text = "value"
+alignment = 1
+
+[connection signal="text_changed" from="LineEdit" to="." method="on_value_changed"]

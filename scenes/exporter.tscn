@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://ctirg5h8ctohl"]
+
+[ext_resource type="Texture2D" uid="uid://cohebqc3wr4gh" path="res://resource/ui/folder.png" id="1_7y31d"]
+[ext_resource type="Script" uid="uid://cqmci6dcndeff" path="res://src/exporter.gd" id="1_y0bob"]
+[ext_resource type="Texture2D" uid="uid://bntbp7puk8mle" path="res://resource/ui/folder_hover.png" id="2_y0bob"]
+
+[node name="Exporter" type="Window" unique_id=1869464849 groups=["exporter"]]
+oversampling_override = 1.0
+title = "Export"
+position = Vector2i(0, 36)
+size = Vector2i(480, 320)
+visible = false
+unresizable = true
+minimize_disabled = true
+maximize_disabled = true
+script = ExtResource("1_y0bob")
+
+[node name="ProvinceMap" type="Label" parent="." unique_id=347270838]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = -132.0
+offset_right = 16.0
+offset_bottom = -109.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Province Map Export Path:"
+
+[node name="LineEdit" type="LineEdit" parent="ProvinceMap" unique_id=1796099081]
+layout_mode = 0
+offset_top = 32.0
+offset_right = 392.0
+offset_bottom = 63.0
+
+[node name="TextureButton" type="TextureButton" parent="ProvinceMap/LineEdit" unique_id=729721096]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -27.5
+offset_right = 60.0
+offset_bottom = 32.5
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = ExtResource("1_7y31d")
+texture_hover = ExtResource("2_y0bob")
+
+[node name="Export" type="Button" parent="ProvinceMap" unique_id=372910190]
+layout_mode = 0
+offset_top = 84.0
+offset_right = 88.0
+offset_bottom = 115.0
+text = "Export
+"
+
+[node name="ProvinceSchema" type="Label" parent="." unique_id=1596925793]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = 20.0
+offset_right = 16.0
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Province Schema Export Path:"
+
+[node name="LineEdit" type="LineEdit" parent="ProvinceSchema" unique_id=1552274849]
+layout_mode = 0
+offset_top = 32.0
+offset_right = 392.0
+offset_bottom = 63.0
+
+[node name="TextureButton" type="TextureButton" parent="ProvinceSchema/LineEdit" unique_id=108151118]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -31.5
+offset_right = 60.0
+offset_bottom = 28.5
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = ExtResource("1_7y31d")
+texture_hover = ExtResource("2_y0bob")
+
+[node name="Export" type="Button" parent="ProvinceSchema" unique_id=1135398840]
+layout_mode = 0
+offset_top = 80.0
+offset_right = 88.0
+offset_bottom = 111.0
+text = "Export
+"
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1536760024]
+
+[connection signal="close_requested" from="." to="." method="close_requested"]
+[connection signal="pressed" from="ProvinceMap/LineEdit/TextureButton" to="." method="prompt_map"]
+[connection signal="pressed" from="ProvinceMap/Export" to="." method="export_map"]
+[connection signal="pressed" from="ProvinceSchema/LineEdit/TextureButton" to="." method="prompt_schema"]
+[connection signal="pressed" from="ProvinceSchema/Export" to="." method="export_schema"]

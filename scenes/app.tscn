@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bt0kirjml3vgp"]
+
+[ext_resource type="PackedScene" uid="uid://81g7ksct0tlu" path="res://scenes/camera.tscn" id="1_1670a"]
+[ext_resource type="Script" uid="uid://dfex152hqddbt" path="res://src/app.gd" id="1_dmsei"]
+[ext_resource type="PackedScene" uid="uid://vb7qxnn17q7r" path="res://scenes/brush.tscn" id="2_dmsei"]
+[ext_resource type="Shader" uid="uid://d0xc8ceufwl1y" path="res://src/shaders/map_shader.gdshader" id="3_k6d74"]
+[ext_resource type="Texture2D" uid="uid://bu2ugwl1nui52" path="res://resource/brushes/8x8diag.png" id="4_cl6f3"]
+[ext_resource type="PackedScene" uid="uid://cngvw0r4yk2t5" path="res://scenes/ui.tscn" id="5_awiwq"]
+[ext_resource type="Script" uid="uid://bnaumvgk6y4bd" path="res://src/tool_select.gd" id="7_ljqyw"]
+[ext_resource type="Texture2D" uid="uid://2va4hdvmjqdm" path="res://resource/ui/select.png" id="8_jv7dx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nt7q6"]
+shader = ExtResource("3_k6d74")
+shader_parameter/a = 1.0
+shader_parameter/selected_alpha_mod = 2.0
+shader_parameter/highlighted_alpha_mod = 1.5
+shader_parameter/selected_province_id = -1
+shader_parameter/highlighted_province_id = -1
+
+[node name="App" type="Node2D" unique_id=1775949713]
+script = ExtResource("1_dmsei")
+
+[node name="WorldCamera" parent="." unique_id=1342670805 instance=ExtResource("1_1670a")]
+position = Vector2(576, 320)
+
+[node name="Map" type="Sprite2D" parent="." unique_id=179655614]
+texture_filter = 1
+material = SubResource("ShaderMaterial_nt7q6")
+centered = false
+
+[node name="Brush" parent="." unique_id=1877166590 groups=["toolbrush"] instance=ExtResource("2_dmsei")]
+position = Vector2(-48, -32)
+texture = ExtResource("4_cl6f3")
+centered = false
+
+[node name="UI" parent="." unique_id=1334034498 instance=ExtResource("5_awiwq")]
+
+[node name="ToolSelect" type="Node2D" parent="." unique_id=1315824004 groups=["toolselect"]]
+script = ExtResource("7_ljqyw")
+app_path = NodePath("..")
+mouse_cursor = ExtResource("8_jv7dx")
+metadata/_custom_type_script = "uid://bnaumvgk6y4bd"
+
+[connection signal="stamp" from="Brush" to="." method="stamp"]
+[connection signal="stamp_line" from="Brush" to="." method="stamp_line"]
+[connection signal="clicked" from="ToolSelect" to="." method="select_clicked"]

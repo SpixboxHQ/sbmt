@@ -1,0 +1,24 @@
+{
+ "provinces": [
+  {
+   "adjacencies": "",
+   "center": "",
+   "name": "",
+   "owner": ""
+  },
+  {
+   "adjacencies": [
+    50,
+    25,
+    67,
+    99
+   ],
+   "center": [
+    40,
+    50
+   ],
+   "name": "green blob",
+   "owner": "USA"
+  }
+ ]
+}

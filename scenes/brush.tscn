@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://vb7qxnn17q7r"]
+
+[ext_resource type="Texture2D" uid="uid://bsfkt0afcaybt" path="res://resource/brushes/8x8.png" id="1_mqrhx"]
+[ext_resource type="Script" uid="uid://bam2tfq8lnnr3" path="res://src/brush.gd" id="1_taygo"]
+
+[node name="Brush" type="Sprite2D" unique_id=1877166590]
+texture_filter = 1
+texture = ExtResource("1_mqrhx")
+script = ExtResource("1_taygo")
