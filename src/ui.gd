@@ -7,6 +7,14 @@ const EXPORTER : PackedScene = preload("res://scenes/exporter.tscn")
 
 var page : int = 0
 
+func _ready() -> void:
+	for brush_button in $BrushControl/BrushContainer.get_children():
+		brush_button.connect("switch_brush", switch_brush)
+
+
+func switch_brush(texture) -> void:
+	get_tree().set_group("toolbrush", "texture", texture)
+
 
 func create_province_info() -> void:
 	get_tree().call_group("provinceinfo", "queue_free")
@@ -49,11 +57,11 @@ func clamp_page() -> void:
 	page = clamp(page, 0, get_highest_page())
 
 func go_to_province(id) -> void:
-	var l_page = (id % INFO_PER_PAGE) - 1
-	var l_id = id % INFO_PER_PAGE
+	var l_page = floor(float(id) / INFO_PER_PAGE)
+	var l_id = (id % INFO_PER_PAGE)
 	change_page(l_page)
-	get_tree().call_group("provinceinfo", "shrink")
 	var infos = $MainPanel/ProvinceInfoContainer.get_children()
+	get_tree().call_group("provinceinfo", "shrink")
 	infos[l_id].expand()
 
 func get_highest_page() -> int:
@@ -83,5 +91,15 @@ func tool_select() -> void:
 	get_tree().call_group("toolselect", "enable")
 	get_tree().set_group("toolbrush", "enabled", false)
 	get_tree().set_group("toolbrush", "visible", false)
+	get_tree().set_group("toolerase", "enabled", false)
+	get_tree().set_group("toolerase", "visible", false)
+
+func tool_brush() -> void:
+	$Tools/ToolContainer/Select.disabled = false
+	$Tools/ToolContainer/Draw.disabled = true
+	$Tools/ToolContainer/Erase.disabled = false
+	get_tree().call_group("toolselect", "disable")
+	get_tree().set_group("toolbrush", "enabled", true)
+	get_tree().set_group("toolbrush", "visible", true)
 	get_tree().set_group("toolerase", "enabled", false)
 	get_tree().set_group("toolerase", "visible", false)

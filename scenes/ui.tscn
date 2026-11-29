@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://cngvw0r4yk2t5"]
 
 [ext_resource type="Script" uid="uid://747wc7qfcg78" path="res://src/ui.gd" id="1_nt7q6"]
+[ext_resource type="Texture2D" uid="uid://b5ye6wldj7bax" path="res://resource/brushes/1x1.png" id="2_x4jx1"]
+[ext_resource type="Script" uid="uid://coob4xxcxk4of" path="res://src/brush_button.gd" id="3_7dvkv"]
+[ext_resource type="Texture2D" uid="uid://vvqwpq2efylg" path="res://resource/brushes/2x2.png" id="3_yev5y"]
+[ext_resource type="Texture2D" uid="uid://dyqtmfqbo3a3d" path="res://resource/brushes/4x4.png" id="4_gdt2y"]
+[ext_resource type="Texture2D" uid="uid://bsfkt0afcaybt" path="res://resource/brushes/8x8.png" id="5_wm3ai"]
+[ext_resource type="Texture2D" uid="uid://bu2ugwl1nui52" path="res://resource/brushes/8x8diag.png" id="6_8dubc"]
+[ext_resource type="Texture2D" uid="uid://bq7cvoinvb7tq" path="res://resource/brushes/16x16.png" id="7_ktti3"]
+[ext_resource type="Texture2D" uid="uid://c1xnghr7jb0wl" path="res://resource/brushes/smily.png" id="7_p7vwb"]
+[ext_resource type="Texture2D" uid="uid://dwuyjwd683xov" path="res://resource/brushes/32x32.png" id="8_cgfq5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xlq6p"]
 bg_color = Color(0.34407556, 0.34407583, 0.3440756, 0.15686275)
@@ -113,6 +122,94 @@ layout_mode = 2
 tooltip_text = "Erasing Tool (E)"
 text = "E"
 
+[node name="BrushControl" type="Control" parent="." unique_id=428708750]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 16.0
+offset_bottom = 64.0
+grow_horizontal = 2
+
+[node name="BrushContainer" type="HBoxContainer" parent="BrushControl" unique_id=575107000]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 272.0
+offset_bottom = -8.0
+grow_vertical = 2
+
+[node name="1x1" type="Button" parent="BrushControl/BrushContainer" unique_id=660177512]
+custom_minimum_size = Vector2(32, 0)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+icon = ExtResource("2_x4jx1")
+icon_alignment = 1
+script = ExtResource("3_7dvkv")
+
+[node name="2x2" type="Button" parent="BrushControl/BrushContainer" unique_id=297229408]
+custom_minimum_size = Vector2(32, 0)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+icon = ExtResource("3_yev5y")
+icon_alignment = 1
+script = ExtResource("3_7dvkv")
+
+[node name="4x4" type="Button" parent="BrushControl/BrushContainer" unique_id=2075971624]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 0)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+icon = ExtResource("4_gdt2y")
+icon_alignment = 1
+script = ExtResource("3_7dvkv")
+
+[node name="8x8" type="Button" parent="BrushControl/BrushContainer" unique_id=115662494]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 0)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+icon = ExtResource("5_wm3ai")
+icon_alignment = 1
+script = ExtResource("3_7dvkv")
+
+[node name="8x8diag" type="Button" parent="BrushControl/BrushContainer" unique_id=92769635]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 0)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+icon = ExtResource("6_8dubc")
+icon_alignment = 1
+script = ExtResource("3_7dvkv")
+
+[node name="16x16" type="Button" parent="BrushControl/BrushContainer" unique_id=1204443458]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 0)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+icon = ExtResource("7_ktti3")
+icon_alignment = 1
+script = ExtResource("3_7dvkv")
+
+[node name="32x32" type="Button" parent="BrushControl/BrushContainer" unique_id=489105738]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 0)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+icon = ExtResource("8_cgfq5")
+icon_alignment = 1
+script = ExtResource("3_7dvkv")
+
+[node name="smiley" type="Button" parent="BrushControl/BrushContainer" unique_id=664870605]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 0)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+icon = ExtResource("7_p7vwb")
+icon_alignment = 1
+script = ExtResource("3_7dvkv")
+
 [node name="Panel" type="Panel" parent="." unique_id=935068147]
 anchors_preset = 10
 anchor_right = 1.0
@@ -158,4 +255,5 @@ item_1/id = 1
 [connection signal="pressed" from="MainPanel/PageControl/HBoxContainer/Right" to="." method="page_increment"]
 [connection signal="pressed" from="MainPanel/PageControl/HBoxContainer/Rightmost" to="." method="page_rightmost"]
 [connection signal="pressed" from="Tools/ToolContainer/Select" to="." method="tool_select"]
+[connection signal="pressed" from="Tools/ToolContainer/Draw" to="." method="tool_brush"]
 [connection signal="id_pressed" from="Panel/MenuBar/PopupFile" to="." method="file_tool_pressed"]

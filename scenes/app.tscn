@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://dfex152hqddbt" path="res://src/app.gd" id="1_dmsei"]
 [ext_resource type="PackedScene" uid="uid://vb7qxnn17q7r" path="res://scenes/brush.tscn" id="2_dmsei"]
 [ext_resource type="Shader" uid="uid://d0xc8ceufwl1y" path="res://src/shaders/map_shader.gdshader" id="3_k6d74"]
-[ext_resource type="Texture2D" uid="uid://bu2ugwl1nui52" path="res://resource/brushes/8x8diag.png" id="4_cl6f3"]
 [ext_resource type="PackedScene" uid="uid://cngvw0r4yk2t5" path="res://scenes/ui.tscn" id="5_awiwq"]
 [ext_resource type="Script" uid="uid://bnaumvgk6y4bd" path="res://src/tool_select.gd" id="7_ljqyw"]
 [ext_resource type="Texture2D" uid="uid://2va4hdvmjqdm" path="res://resource/ui/select.png" id="8_jv7dx"]
@@ -30,7 +29,6 @@ centered = false
 
 [node name="Brush" parent="." unique_id=1877166590 groups=["toolbrush"] instance=ExtResource("2_dmsei")]
 position = Vector2(-48, -32)
-texture = ExtResource("4_cl6f3")
 centered = false
 
 [node name="UI" parent="." unique_id=1334034498 instance=ExtResource("5_awiwq")]

@@ -2,6 +2,7 @@ extends Panel
 
 @export var id : int = 0
 @export var m_name : String = ""
+@export var expand_on_ready : bool = false
 
 var expanded : bool = false
 
@@ -11,6 +12,9 @@ func _ready() -> void:
 	
 	for parameter in $VBoxContainer.get_children():
 		parameter.connect("value_changed", value_changed)
+	
+	if expand_on_ready:
+		expand()
 
 func set_text(p_id : int = -1, p_name : String = "null") -> void:
 	if p_id != -1:
