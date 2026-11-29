@@ -6,6 +6,7 @@
 [ext_resource type="Shader" uid="uid://d0xc8ceufwl1y" path="res://src/shaders/map_shader.gdshader" id="3_k6d74"]
 [ext_resource type="PackedScene" uid="uid://cngvw0r4yk2t5" path="res://scenes/ui.tscn" id="5_awiwq"]
 [ext_resource type="Script" uid="uid://bnaumvgk6y4bd" path="res://src/tool_select.gd" id="7_ljqyw"]
+[ext_resource type="Script" uid="uid://68bhkiaytvm2" path="res://src/tool_erase.gd" id="8_6qkjt"]
 [ext_resource type="Texture2D" uid="uid://2va4hdvmjqdm" path="res://resource/ui/select.png" id="8_jv7dx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nt7q6"]
@@ -29,7 +30,6 @@ centered = false
 
 [node name="Brush" parent="." unique_id=1877166590 groups=["toolbrush"] instance=ExtResource("2_dmsei")]
 position = Vector2(-48, -32)
-centered = false
 
 [node name="UI" parent="." unique_id=1334034498 instance=ExtResource("5_awiwq")]
 
@@ -38,6 +38,11 @@ script = ExtResource("7_ljqyw")
 app_path = NodePath("..")
 mouse_cursor = ExtResource("8_jv7dx")
 metadata/_custom_type_script = "uid://bnaumvgk6y4bd"
+
+[node name="ToolErase" type="Node2D" parent="." unique_id=201765952 groups=["toolerase"]]
+position = Vector2(0, -1)
+script = ExtResource("8_6qkjt")
+metadata/_custom_type_script = "uid://68bhkiaytvm2"
 
 [connection signal="stamp" from="Brush" to="." method="stamp"]
 [connection signal="stamp_line" from="Brush" to="." method="stamp_line"]

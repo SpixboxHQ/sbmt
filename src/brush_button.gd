@@ -1,6 +1,8 @@
 extends Button
 
-signal switch_brush(texture)
+signal switch_brush(texture : Texture, p_center : bool)
+
+@export var center : bool = true
 
 
 func _init() -> void:
@@ -9,5 +11,5 @@ func _init() -> void:
 
 func on_pressed() -> void:
 	get_tree().set_group("brushbutton", "disabled", false)
-	switch_brush.emit(icon)
+	switch_brush.emit(icon, center)
 	disabled = true

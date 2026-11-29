@@ -28,8 +28,12 @@ func _process(_d) -> void:
 	if Input.is_action_just_released("click"):
 		mouse_down = false
 	global_position = get_global_mouse_position()
-	global_position.x = floor(global_position.x)
-	global_position.y = floor(global_position.y)
+	if centered:
+		global_position.x = round(global_position.x)
+		global_position.y = round(global_position.y)
+	else:
+		global_position.x = floor(global_position.x)
+		global_position.y = floor(global_position.y)
 	global_position.x = clamp(global_position.x, 0, 5000)
 	global_position.y = clamp(global_position.y, 0, 4000)
 	if last_pos != global_position and mouse_down and enabled:

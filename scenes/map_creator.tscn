@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://bmuu73ocpf1md"]
+
+[ext_resource type="Script" uid="uid://dx21iidl8x2gi" path="res://src/map_creator.gd" id="1_mmx3d"]
+
+[node name="MapCreator" type="Window" unique_id=1037327591 groups=["mapcreator"]]
+oversampling_override = 1.0
+title = "Create New Map"
+position = Vector2i(640, 480)
+size = Vector2i(480, 320)
+visible = false
+unresizable = true
+minimize_disabled = true
+maximize_disabled = true
+force_native = true
+script = ExtResource("1_mmx3d")
+
+[node name="ProvinceMap" type="Control" parent="." unique_id=1100100998]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 160.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="ProvinceMap" unique_id=689142695]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.5
+offset_top = -64.0
+offset_right = 100.5
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Province Map Dimensions"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ProvinceMap/Label" unique_id=2008458417]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = 20.5
+offset_right = 120.0
+offset_bottom = 60.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="W" type="SpinBox" parent="ProvinceMap/Label/HBoxContainer" unique_id=1410893272]
+layout_mode = 2
+min_value = 1.0
+max_value = 16384.0
+value = 1.0
+rounded = true
+alignment = 1
+suffix = "px"
+
+[node name="Label" type="Label" parent="ProvinceMap/Label/HBoxContainer" unique_id=1314796335]
+layout_mode = 2
+text = "x"
+
+[node name="H" type="SpinBox" parent="ProvinceMap/Label/HBoxContainer" unique_id=547566664]
+layout_mode = 2
+min_value = 1.0
+max_value = 16384.0
+value = 1.0
+rounded = true
+alignment = 1
+suffix = "px"
+
+[node name="Button" type="Button" parent="ProvinceMap/Label" unique_id=1063467635]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -94.0
+offset_top = 76.5
+offset_right = 94.0
+offset_bottom = 116.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Create New Map Image"
+
+[node name="ProvinceSchema" type="Control" parent="." unique_id=1726694653]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -160.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="ProvinceSchema" unique_id=284596576]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -56.0
+offset_right = 105.0
+offset_bottom = -33.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Province Schema Size"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ProvinceSchema/Label" unique_id=1153096878]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = 20.5
+offset_right = 96.0
+offset_bottom = 60.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Amount" type="SpinBox" parent="ProvinceSchema/Label/HBoxContainer" unique_id=29428321]
+layout_mode = 2
+min_value = 1.0
+max_value = 16581375.0
+value = 1.0
+rounded = true
+alignment = 1
+
+[node name="Button" type="Button" parent="ProvinceSchema/Label/HBoxContainer" unique_id=128442888]
+layout_mode = 2
+text = "Create New Schema"
+
+[connection signal="close_requested" from="." to="." method="close"]
+[connection signal="pressed" from="ProvinceMap/Label/Button" to="." method="create_map_image"]
+[connection signal="pressed" from="ProvinceSchema/Label/HBoxContainer/Button" to="." method="create_province_schema"]

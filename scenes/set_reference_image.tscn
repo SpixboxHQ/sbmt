@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://c3rl1kc0hc5vc"]
+
+[ext_resource type="Texture2D" uid="uid://cohebqc3wr4gh" path="res://resource/ui/folder.png" id="1_exsjj"]
+[ext_resource type="Texture2D" uid="uid://bntbp7puk8mle" path="res://resource/ui/folder_hover.png" id="2_j26cq"]
+
+[node name="SetReferenceImage" type="Window" unique_id=685239035]
+oversampling_override = 1.0
+title = "Reference Image Settings"
+position = Vector2i(0, 36)
+size = Vector2i(480, 320)
+
+[node name="Label" type="Label" parent="." unique_id=1868258748]
+offset_left = 32.0
+offset_top = 20.0
+offset_right = 90.0
+offset_bottom = 43.0
+text = "Source:"
+
+[node name="Source" type="HBoxContainer" parent="." unique_id=1619516362]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 44.0
+offset_right = -24.0
+offset_bottom = 92.0
+grow_horizontal = 2
+
+[node name="Path" type="LineEdit" parent="Source" unique_id=1348238199]
+custom_minimum_size = Vector2(360, 0)
+custom_maximum_size = Vector2(-1, 48)
+layout_mode = 2
+placeholder_text = "C:\\..?"
+
+[node name="Folder" type="TextureButton" parent="Source" unique_id=812808581]
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = ExtResource("1_exsjj")
+texture_hover = ExtResource("2_j26cq")
+stretch_mode = 0
+
+[node name="Expand" type="CheckBox" parent="." unique_id=393450452]
+offset_left = 8.0
+offset_top = 108.0
+offset_right = 186.0
+offset_bottom = 140.0
+text = "Expand to fit image"
+
+[node name="HSlider" type="HSlider" parent="Expand" unique_id=1247013058]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 8.0
+offset_right = 352.0
+offset_bottom = 24.0
+value = 40.0
+
+[node name="Label" type="Label" parent="Expand/HSlider" unique_id=1816165563]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -12.0
+offset_right = 105.0
+offset_bottom = 11.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Opacity (0.4)"
+
+[node name="Offset" type="Control" parent="." unique_id=38639434]
+layout_mode = 3
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OffsetX" type="SpinBox" parent="Offset" unique_id=784525944]
+custom_minimum_size = Vector2(128, 0)
+custom_maximum_size = Vector2(-1, 32)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = 28.0
+offset_right = -16.0
+offset_bottom = 59.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 16384.0
+rounded = true
+alignment = 1
+suffix = "px"
+
+[node name="OffsetX2" type="SpinBox" parent="Offset" unique_id=343057577]
+custom_minimum_size = Vector2(128, 0)
+custom_maximum_size = Vector2(-1, 32)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = 28.0
+offset_right = 144.0
+offset_bottom = 59.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 16384.0
+rounded = true
+alignment = 1
+suffix = "px"
+
+[node name="Label2" type="Label" parent="Offset" unique_id=364666984]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.5
+offset_top = 28.5
+offset_right = 4.5
+offset_bottom = 51.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "x"
+
+[node name="Label" type="Label" parent="Offset" unique_id=274604100]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -11.5
+offset_right = 24.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Offset"
+
+[node name="Button" type="Button" parent="." unique_id=1833476415]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -112.0
+offset_top = -36.0
+offset_right = -13.0
+offset_bottom = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Done"

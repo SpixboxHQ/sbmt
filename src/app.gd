@@ -1,7 +1,5 @@
 extends Node2D
 
-const W = 5000
-const H = 4000
 const ID_CONSTANT : int = 255
 const DEF_PROVINCE : Dictionary = {
 	"name": "",
@@ -10,28 +8,52 @@ const DEF_PROVINCE : Dictionary = {
 	"adjacencies": "",
 }
 
-var img : Image
+var img : Image = null
 var color_img : Image
 var current_color : Color = Color.BLACK
+var erase_color : Color = Color(0.0, 0.0, 0.0, 0.0)
+var erase_mode : bool = false
 
 
 func _init() -> void:
 	add_to_group("app")
-	img = Image.create_empty(W, H, false, Image.FORMAT_RGBA8)
-	color_img = Image.create_empty(2000, 1, false, Image.FORMAT_RGBA8)
+	color_img = Image.create_empty(10000, 1, false, Image.FORMAT_RGBA8)
 
-func _ready() -> void:
-	$Map.texture = ImageTexture.create_from_image(img)
+func regenerate_color_image() -> void:
+	for i in Globals.provinces.size():
+		color_img.set_pixel(i, 0, new_color())
+	$Map.material.set_shader_parameter("nation_schema", ImageTexture.create_from_image(color_img))
+
+func set_map_texture() -> void:
+	if img != null:
+		$Map.texture = ImageTexture.create_from_image(img)
+
+func enable_erase() -> void:
+	erase_mode = true
+	$Brush.modulate = ProjectSettings.get_setting("rendering/environment/defaults/default_clear_color")
+
+func disable_erase() -> void:
+	erase_mode = false
+	$Brush.modulate = current_color
+
 
 func _physics_process(_d) -> void:
 	if Input.is_action_just_pressed("new_province"):
 		new_province()
+	if Input.is_action_just_pressed("click") and Input.is_action_pressed("select_center") and $ToolSelect.enabled and !Globals.provinces.is_empty():
+		var mouse_pos = get_global_mouse_position()
+		mouse_pos.x = floor(mouse_pos.x)
+		mouse_pos.y = floor(mouse_pos.y)
+		var index = Globals.selected_province
+		Globals.provinces[index].center = str(int(mouse_pos.x)) + ", " + str(int(mouse_pos.y))
+		$UI.update_province()
 
 func new_province() -> void:
 	Globals.provinces.push_back(DEF_PROVINCE.duplicate())
 	$UI.page_rightmost()
 	$UI.create_province_info()
-	$UI.select_newest()
+	if !erase_mode:
+		$UI.select_newest()
 	
 	color_img.set_pixel(Globals.provinces.size() - 1, 0, new_color())
 	$Map.material.set_shader_parameter("nation_schema", ImageTexture.create_from_image(color_img))
@@ -42,7 +64,7 @@ func new_color() -> Color:
 		# i hate 0.0-1.0 rgb values so fucking much
 		# "what if we lost all precision of rgb for absolutely no benefit? Wouldn't that be great?" ~ stupid retard somewhere
 		randf_range(0.0, 0.5),
-		randf_range(0.0, 1.0),
+		randf_range(0.5, 1.0),
 		randf_range(0.0, 0.25),
 	]
 	arr.shuffle()
@@ -60,32 +82,52 @@ func color_to_id(color : Color) -> int:
 
 
 func stamp(pos : Vector2, brush: Texture2D) -> void:
-	if Globals.selected_province == -1:
+	if Globals.selected_province == -1 or img == null and !erase_mode:
 		return
 	var brush_image : Image = brush.get_image()
 	var brush_size : Vector2i = brush_image.get_size()
+	var h_brush_size : Vector2i = Vector2(brush_image.get_size()) / 2.0
 	var is_centered : bool = $Brush.centered
 	for y in brush_size.y:
 		for x in brush_size.x:
+			var m_x := x
+			var m_y := y
+			if is_centered:
+				m_x -= h_brush_size.x
+				m_y -= h_brush_size.y
 			var brush_col := brush_image.get_pixel(x, y)
 			if brush_col.a != 0.0:
-				img.set_pixel(pos.x + x, pos.y + y, current_color)
+				if erase_mode:
+					img.set_pixel(pos.x + m_x, pos.y + m_y, erase_color)
+				else:
+					img.set_pixel(pos.x + m_x, pos.y + m_y, current_color)
+					
 	
 	$Map.texture.update(img)
 
 func stamp_line(posa : Vector2i, posb : Vector2i, brush : Texture2D) -> void:
-	if Globals.selected_province == -1:
+	if Globals.selected_province == -1 or img == null and !erase_mode:
 		return
 	var brush_image : Image = brush.get_image()
 	var brush_size : Vector2i = brush_image.get_size()
+	var h_brush_size : Vector2i = brush_image.get_size() / 2
+	var is_centered : bool = $Brush.centered
 	for y in brush_size.y:
 		for x in brush_size.x:
+			var m_x := x
+			var m_y := y
+			if is_centered:
+				m_x -= h_brush_size.x
+				m_y -= h_brush_size.y
 			var col = brush_image.get_pixel(x, y)
 			if col.a > 0.0:
-				var posi : Vector2i = Vector2i(x, y)
+				var posi : Vector2i = Vector2i(m_x, m_y)
 				var pixels = Geometry2D.bresenham_line(posa + posi, posb + posi)
 				for pixel in pixels:
-					img.set_pixelv(pixel, current_color)
+					if erase_mode:
+						img.set_pixelv(pixel, erase_color)
+					else:
+						img.set_pixelv(pixel, current_color)
 	$Map.texture.update(img)
 
 
@@ -107,7 +149,7 @@ func export_schema(path : String) -> void:
 	for province in dump.provinces:
 		var keys = province.keys()
 		for key in keys:
-			var value : String = province[key]
+			var value : String = str(province[key])
 			if value.contains(","):
 				var parsed_values = value.split(",", false)
 				province[key] = []

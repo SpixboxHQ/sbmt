@@ -3,6 +3,8 @@ extends CanvasLayer
 const INFO_PER_PAGE : int = 10
 const PROVINCE_INFO : PackedScene = preload("res://scenes/province_info.tscn")
 const EXPORTER : PackedScene = preload("res://scenes/exporter.tscn")
+const IMPORTER : PackedScene = preload("res://scenes/importer.tscn")
+const MAP_CREATOR : PackedScene = preload("res://scenes/map_creator.tscn")
 
 
 var page : int = 0
@@ -12,8 +14,20 @@ func _ready() -> void:
 		brush_button.connect("switch_brush", switch_brush)
 
 
-func switch_brush(texture) -> void:
+func switch_brush(texture : Texture, center : bool) -> void:
 	get_tree().set_group("toolbrush", "texture", texture)
+	get_tree().set_group("toolbrush", "centered", center)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		if Input.is_action_just_pressed("tool_brush"):
+			tool_brush()
+		elif Input.is_action_just_pressed("tool_erase"):
+			tool_erase()
+		elif Input.is_action_just_pressed("tool_select"):
+			tool_select()
+		get_viewport().set_input_as_handled()
+
 
 
 func create_province_info() -> void:
@@ -33,7 +47,7 @@ func change_page(p_page):
 	page = p_page
 	clamp_page()
 	$MainPanel/PageControl/HBoxContainer/TextEdit.text = str(page)
-	if prev_page != page:
+	if prev_page != page and !Globals.provinces.is_empty():
 		create_province_info()
 
 func page_increment() -> void:
@@ -64,25 +78,52 @@ func go_to_province(id) -> void:
 	get_tree().call_group("provinceinfo", "shrink")
 	infos[l_id].expand()
 
+func update_province() -> void:
+	get_tree().call_group("provinceinfo", "fetch_info")
+
 func get_highest_page() -> int:
 	return floori(float(Globals.provinces.size() - 1) / INFO_PER_PAGE)
 
 func open_exporter() -> void:
 	if get_tree().has_group("exporter"):
-		return
+		get_tree().call_group("exporter", "queue_free")
 	var instance : Window = EXPORTER.instantiate()
 	instance.force_native = true
 	add_child(instance)
-	instance.show()
+	instance.popup_centered()
+
+func open_importer() -> void:
+	get_tree().call_group("importer", "queue_free")
+	var instance : Window = IMPORTER.instantiate()
+	add_child(instance)
+	instance.popup_centered()
+
+func open_map_creator() -> void:
+	get_tree().call_group("mapcreator", "queue_free")
+	var instance : Window = MAP_CREATOR.instantiate()
+	add_child(instance)
 
 func file_tool_pressed(id: int) -> void:
 	match id:
 		0:
+			open_map_creator()
+		1:
+			open_exporter()
+		2:
+			open_importer()
+
+
+func tools_tool_pressed(id : int) -> void:
+	match id:
+		0:
+			# sbac
 			pass
 		1:
+			# sbrf
 			pass
 		2:
-			open_exporter()
+			# ref image settings
+			pass
 
 func tool_select() -> void:
 	$Tools/ToolContainer/Select.disabled = true
@@ -99,7 +140,13 @@ func tool_brush() -> void:
 	$Tools/ToolContainer/Draw.disabled = true
 	$Tools/ToolContainer/Erase.disabled = false
 	get_tree().call_group("toolselect", "disable")
+	get_tree().call_group("toolerase", "disable")
 	get_tree().set_group("toolbrush", "enabled", true)
 	get_tree().set_group("toolbrush", "visible", true)
-	get_tree().set_group("toolerase", "enabled", false)
-	get_tree().set_group("toolerase", "visible", false)
+
+func tool_erase() -> void:
+	$Tools/ToolContainer/Select.disabled = false
+	$Tools/ToolContainer/Draw.disabled = false
+	$Tools/ToolContainer/Erase.disabled = true
+	get_tree().call_group("toolerase", "enable")
+	get_tree().call_group("toolselect", "disable")

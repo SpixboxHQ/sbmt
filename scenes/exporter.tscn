@@ -7,7 +7,7 @@
 [node name="Exporter" type="Window" unique_id=1869464849 groups=["exporter"]]
 oversampling_override = 1.0
 title = "Export"
-position = Vector2i(0, 36)
+position = Vector2i(640, 480)
 size = Vector2i(480, 320)
 visible = false
 unresizable = true
@@ -98,8 +98,6 @@ offset_right = 88.0
 offset_bottom = 111.0
 text = "Export
 "
-
-[node name="FileDialog" type="FileDialog" parent="." unique_id=1536760024]
 
 [connection signal="close_requested" from="." to="." method="close_requested"]
 [connection signal="pressed" from="ProvinceMap/LineEdit/TextureButton" to="." method="prompt_map"]

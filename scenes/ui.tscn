@@ -127,6 +127,7 @@ layout_mode = 3
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 16.0
+offset_right = -208.0
 offset_bottom = 64.0
 grow_horizontal = 2
 
@@ -147,6 +148,7 @@ layout_mode = 2
 icon = ExtResource("2_x4jx1")
 icon_alignment = 1
 script = ExtResource("3_7dvkv")
+center = false
 
 [node name="2x2" type="Button" parent="BrushControl/BrushContainer" unique_id=297229408]
 custom_minimum_size = Vector2(32, 0)
@@ -232,22 +234,24 @@ title = "File"
 size = Vector2i(202, 100)
 prefer_native_menu = true
 item_count = 3
-item_0/text = "Open Province Map"
+item_0/text = "New Map/Schema"
 item_0/id = 0
-item_1/text = "Open Province Schema"
+item_1/text = "Export"
 item_1/id = 1
-item_2/text = "Export"
+item_2/text = "Open Map/Schema"
 item_2/id = 2
 
 [node name="PopupTools" type="PopupMenu" parent="Panel/MenuBar" unique_id=1627065252]
 title = "Tools"
 size = Vector2i(202, 100)
 prefer_native_menu = true
-item_count = 2
+item_count = 3
 item_0/text = "Adjacency Calculator"
 item_0/id = 0
 item_1/text = "Ruleset Formatter"
 item_1/id = 1
+item_2/text = "Set Reference Image"
+item_2/id = 2
 
 [connection signal="pressed" from="MainPanel/PageControl/HBoxContainer/Leftmost" to="." method="page_leftmost"]
 [connection signal="pressed" from="MainPanel/PageControl/HBoxContainer/Left" to="." method="page_decrement"]
@@ -256,4 +260,5 @@ item_1/id = 1
 [connection signal="pressed" from="MainPanel/PageControl/HBoxContainer/Rightmost" to="." method="page_rightmost"]
 [connection signal="pressed" from="Tools/ToolContainer/Select" to="." method="tool_select"]
 [connection signal="pressed" from="Tools/ToolContainer/Draw" to="." method="tool_brush"]
+[connection signal="pressed" from="Tools/ToolContainer/Erase" to="." method="tool_erase"]
 [connection signal="id_pressed" from="Panel/MenuBar/PopupFile" to="." method="file_tool_pressed"]

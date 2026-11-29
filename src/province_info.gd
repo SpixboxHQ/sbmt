@@ -35,7 +35,7 @@ func fetch_info() -> void:
 	var province : Dictionary = Globals.provinces[id]
 	for key in province.keys():
 		if $VBoxContainer.has_node(key):
-			$VBoxContainer.get_node(key).set_value(province[key])
+			$VBoxContainer.get_node(key).set_value(str(province[key]))
 
 
 func value_changed(key : String, value : String) -> void:

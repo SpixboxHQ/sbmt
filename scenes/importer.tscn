@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://gcyayjex0yp3"]
+
+[ext_resource type="PackedScene" uid="uid://ctirg5h8ctohl" path="res://scenes/exporter.tscn" id="1_g0qxe"]
+[ext_resource type="Script" uid="uid://dhhorufij7nsm" path="res://src/importer.gd" id="2_ekr71"]
+
+[node name="Importer" unique_id=1869464849 groups=["importer"] instance=ExtResource("1_g0qxe")]
+force_native = true
+script = ExtResource("2_ekr71")
+
+[node name="ProvinceMap" parent="." index="0" unique_id=347270838]
+text = "Province Map:"
+
+[node name="Export" parent="ProvinceMap" index="1" unique_id=372910190]
+visible = false
+text = "Import"
+
+[node name="ProvinceSchema" parent="." index="1" unique_id=1596925793]
+text = "Province Schema:"
+
+[node name="Export" parent="ProvinceSchema" index="1" unique_id=1135398840]
+visible = false
+text = "Import
+"
