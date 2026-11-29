@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c3rl1kc0hc5vc"]
 
 [ext_resource type="Texture2D" uid="uid://cohebqc3wr4gh" path="res://resource/ui/folder.png" id="1_exsjj"]
+[ext_resource type="Script" uid="uid://w8phkjn50ydo" path="res://src/set_reference_image.gd" id="1_j26cq"]
 [ext_resource type="Texture2D" uid="uid://bntbp7puk8mle" path="res://resource/ui/folder_hover.png" id="2_j26cq"]
 
 [node name="SetReferenceImage" type="Window" unique_id=685239035]
@@ -8,6 +9,7 @@ oversampling_override = 1.0
 title = "Reference Image Settings"
 position = Vector2i(0, 36)
 size = Vector2i(480, 320)
+script = ExtResource("1_j26cq")
 
 [node name="Label" type="Label" parent="." unique_id=1868258748]
 offset_left = 32.0
@@ -162,3 +164,5 @@ offset_bottom = -5.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "Done"
+
+[connection signal="pressed" from="Button" to="." method="done"]

@@ -20,6 +20,8 @@ shader_parameter/highlighted_province_id = -1
 [node name="App" type="Node2D" unique_id=1775949713]
 script = ExtResource("1_dmsei")
 
+[node name="Reference" type="Sprite2D" parent="." unique_id=702157501]
+
 [node name="WorldCamera" parent="." unique_id=1342670805 instance=ExtResource("1_1670a")]
 position = Vector2(576, 320)
 
