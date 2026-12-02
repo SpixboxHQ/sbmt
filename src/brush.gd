@@ -12,6 +12,7 @@ const BRUSHES : Dictionary = {
 var last_pos : Vector2 = Vector2.ZERO
 var mouse_down : bool = false
 var enabled : bool = true
+var map_boundary : Vector2 = Vector2.ZERO
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -34,8 +35,8 @@ func _process(_d) -> void:
 	else:
 		global_position.x = floor(global_position.x)
 		global_position.y = floor(global_position.y)
-	global_position.x = clamp(global_position.x, 0, 5000)
-	global_position.y = clamp(global_position.y, 0, 4000)
+	global_position.x = clamp(global_position.x, 0, map_boundary.x - 1)
+	global_position.y = clamp(global_position.y, 0, map_boundary.y - 1)
 	if last_pos != global_position and mouse_down and enabled:
 		stamp_line.emit(last_pos, global_position, texture)
 	

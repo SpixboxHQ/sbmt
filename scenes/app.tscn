@@ -11,6 +11,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nt7q6"]
 shader = ExtResource("3_k6d74")
+shader_parameter/empty_color = Vector4(0.1, 0.1, 0.1, 1)
 shader_parameter/a = 1.0
 shader_parameter/selected_alpha_mod = 2.0
 shader_parameter/highlighted_alpha_mod = 1.5
@@ -20,10 +21,7 @@ shader_parameter/highlighted_province_id = -1
 [node name="App" type="Node2D" unique_id=1775949713]
 script = ExtResource("1_dmsei")
 
-[node name="Reference" type="Sprite2D" parent="." unique_id=702157501]
-
 [node name="WorldCamera" parent="." unique_id=1342670805 instance=ExtResource("1_1670a")]
-position = Vector2(576, 320)
 
 [node name="Map" type="Sprite2D" parent="." unique_id=179655614]
 texture_filter = 1
@@ -45,6 +43,12 @@ metadata/_custom_type_script = "uid://bnaumvgk6y4bd"
 position = Vector2(0, -1)
 script = ExtResource("8_6qkjt")
 metadata/_custom_type_script = "uid://68bhkiaytvm2"
+
+[node name="Reference" type="Sprite2D" parent="." unique_id=702157501 groups=["reference"]]
+z_index = 1
+texture_filter = 1
+position = Vector2(0, 1)
+centered = false
 
 [connection signal="stamp" from="Brush" to="." method="stamp"]
 [connection signal="stamp_line" from="Brush" to="." method="stamp_line"]

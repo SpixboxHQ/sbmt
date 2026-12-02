@@ -35,6 +35,7 @@ func file_selected(path) -> void:
 	if focus == 0:
 		var img = Image.load_from_file(path)
 		get_tree().set_group("app", "img", img)
+		get_tree().call_group("app", "set_map_image")
 		get_tree().call_group("app", "set_map_texture")
 	else:
 		var f = FileAccess.open(path, FileAccess.READ)

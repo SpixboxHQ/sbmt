@@ -5,6 +5,9 @@ const PROVINCE_INFO : PackedScene = preload("res://scenes/province_info.tscn")
 const EXPORTER : PackedScene = preload("res://scenes/exporter.tscn")
 const IMPORTER : PackedScene = preload("res://scenes/importer.tscn")
 const MAP_CREATOR : PackedScene = preload("res://scenes/map_creator.tscn")
+const RULESET_FORMATTER : PackedScene = preload("res://scenes/ruleset_formatter.tscn")
+const REFERENCE_SETTINGS : PackedScene = preload("res://scenes/set_reference_image.tscn")
+const ADJACENCY_CALCULATOR : PackedScene = preload("res://scenes/adjacency_calculator.tscn")
 
 
 var page : int = 0
@@ -26,6 +29,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			tool_erase()
 		elif Input.is_action_just_pressed("tool_select"):
 			tool_select()
+		if Input.is_action_just_released("hotkey_mask"):
+			tools_tool_pressed(3)
 		get_viewport().set_input_as_handled()
 
 
@@ -35,7 +40,10 @@ func create_province_info() -> void:
 	var max_info : int = clamp((page * INFO_PER_PAGE) + (INFO_PER_PAGE), 0, Globals.provinces.size())
 	for i in range(page * INFO_PER_PAGE, max_info):
 		var instance = PROVINCE_INFO.instantiate()
-		instance.set_text(i, Globals.provinces[i].name)
+		var nm : String = "null"
+		if Globals.provinces[i].has("name"):
+			nm = Globals.provinces[i].name
+		instance.set_text(i, nm)
 		$MainPanel/ProvinceInfoContainer.add_child(instance)
 
 func select_newest() -> void:
@@ -60,7 +68,7 @@ func page_leftmost() -> void:
 	change_page(0)
 
 func page_rightmost() -> void:
-	change_page(999)
+	change_page(9999)
 
 func page_input(new_text: String) -> void:
 	if !new_text.is_valid_int():
@@ -72,11 +80,15 @@ func clamp_page() -> void:
 
 func go_to_province(id) -> void:
 	var l_page = floor(float(id) / INFO_PER_PAGE)
-	var l_id = (id % INFO_PER_PAGE)
 	change_page(l_page)
+	choose_province(id)
+
+func choose_province(id) -> void:
 	var infos = $MainPanel/ProvinceInfoContainer.get_children()
 	get_tree().call_group("provinceinfo", "shrink")
-	infos[l_id].expand()
+	for info in infos:
+		if info.id == id:
+			info.pressed()
 
 func update_province() -> void:
 	get_tree().call_group("provinceinfo", "fetch_info")
@@ -103,6 +115,19 @@ func open_map_creator() -> void:
 	var instance : Window = MAP_CREATOR.instantiate()
 	add_child(instance)
 
+func open_ruleset() -> void:
+	get_tree().call_group("rulesetformatter", "queue_free")
+	var instance = RULESET_FORMATTER.instantiate()
+	add_child(instance)
+
+func open_reference_settings() -> void:
+	get_tree().call_group("referencesettings", "queue_free")
+	add_child(REFERENCE_SETTINGS.instantiate())
+
+func open_calculator() -> void:
+	get_tree().call_group("adjacencycalculator", "queue_free")
+	add_child(ADJACENCY_CALCULATOR.instantiate())
+
 func file_tool_pressed(id: int) -> void:
 	match id:
 		0:
@@ -117,13 +142,17 @@ func tools_tool_pressed(id : int) -> void:
 	match id:
 		0:
 			# sbac
-			pass
+			open_calculator()
 		1:
 			# sbrf
-			pass
+			open_ruleset()
 		2:
-			# ref image settings
-			pass
+			# reference image
+			open_reference_settings()
+		3:
+			# mask mode
+			$Panel/MenuBar/PopupTools.set("item_3/checked", !$Panel/MenuBar/PopupTools.get("item_3/checked"))
+			get_tree().call_group("app", "flip_mask_mode")
 
 func tool_select() -> void:
 	$Tools/ToolContainer/Select.disabled = true
@@ -150,3 +179,10 @@ func tool_erase() -> void:
 	$Tools/ToolContainer/Erase.disabled = true
 	get_tree().call_group("toolerase", "enable")
 	get_tree().call_group("toolselect", "disable")
+
+
+func lock_zoom() -> void:
+	pass
+
+func unlock_zoom() -> void:
+	pass

@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://btqdqjemtpmd"]
+
+[ext_resource type="Script" uid="uid://do3g6k361dgq6" path="res://src/adjacency_calculator_window.gd" id="1_0oadc"]
+
+[node name="AdjacencyCalculator" type="Window" unique_id=1222935062 groups=["adjacencycalculator"]]
+oversampling_override = 1.0
+title = "Adjacency Calculator"
+position = Vector2i(0, 36)
+size = Vector2i(480, 200)
+visible = false
+unresizable = true
+maximize_disabled = true
+force_native = true
+script = ExtResource("1_0oadc")
+
+[node name="Message" type="Label" parent="." unique_id=96286712]
+custom_minimum_size = Vector2(464, 0)
+custom_maximum_size = Vector2(464, -1)
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = -8.0
+offset_right = -8.0
+offset_bottom = 84.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+text = "Would you like to calculate the adjacencies of your province map?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Label" type="Label" parent="." unique_id=195511117]
+custom_minimum_size = Vector2(216, 0)
+custom_maximum_size = Vector2(216, -1)
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 136.0
+offset_top = 88.0
+offset_right = -126.0
+offset_bottom = 144.0
+grow_horizontal = 2
+text = "This will overwrite your current adjecencies data."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Cancel" type="Button" parent="." unique_id=725430538]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -36.0
+offset_right = -8.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Cancel"
+
+[node name="Accept" type="Button" parent="." unique_id=751415109]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -224.0
+offset_top = -36.0
+offset_right = -136.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Calculate"
+
+[connection signal="close_requested" from="." to="." method="cancel"]
+[connection signal="pressed" from="Cancel" to="." method="cancel"]
+[connection signal="pressed" from="Accept" to="." method="calculate"]

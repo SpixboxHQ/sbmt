@@ -22,7 +22,7 @@ anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -208.0
+offset_left = -224.0
 offset_top = 16.0
 grow_horizontal = 0
 grow_vertical = 2
@@ -65,7 +65,7 @@ custom_maximum_size = Vector2(48, -1)
 layout_mode = 2
 text = "0"
 alignment = 1
-max_length = 3
+max_length = 4
 
 [node name="Right" type="Button" parent="MainPanel/PageControl/HBoxContainer" unique_id=462380428]
 custom_minimum_size = Vector2(34, 0)
@@ -176,15 +176,6 @@ icon = ExtResource("5_wm3ai")
 icon_alignment = 1
 script = ExtResource("3_7dvkv")
 
-[node name="8x8diag" type="Button" parent="BrushControl/BrushContainer" unique_id=92769635]
-texture_filter = 1
-custom_minimum_size = Vector2(32, 0)
-custom_maximum_size = Vector2(32, 32)
-layout_mode = 2
-icon = ExtResource("6_8dubc")
-icon_alignment = 1
-script = ExtResource("3_7dvkv")
-
 [node name="16x16" type="Button" parent="BrushControl/BrushContainer" unique_id=1204443458]
 texture_filter = 1
 custom_minimum_size = Vector2(32, 0)
@@ -200,6 +191,15 @@ custom_minimum_size = Vector2(32, 0)
 custom_maximum_size = Vector2(32, 32)
 layout_mode = 2
 icon = ExtResource("8_cgfq5")
+icon_alignment = 1
+script = ExtResource("3_7dvkv")
+
+[node name="8x8diag" type="Button" parent="BrushControl/BrushContainer" unique_id=92769635]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 0)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+icon = ExtResource("6_8dubc")
 icon_alignment = 1
 script = ExtResource("3_7dvkv")
 
@@ -236,23 +236,28 @@ prefer_native_menu = true
 item_count = 3
 item_0/text = "New Map/Schema"
 item_0/id = 0
-item_1/text = "Export"
-item_1/id = 1
-item_2/text = "Open Map/Schema"
-item_2/id = 2
+item_1/text = "Open Map/Schema"
+item_1/id = 2
+item_2/text = "Export"
+item_2/id = 1
 
 [node name="PopupTools" type="PopupMenu" parent="Panel/MenuBar" unique_id=1627065252]
 title = "Tools"
 size = Vector2i(202, 100)
 prefer_native_menu = true
-item_count = 3
+item_count = 4
 item_0/text = "Adjacency Calculator"
 item_0/id = 0
 item_1/text = "Ruleset Formatter"
 item_1/id = 1
 item_2/text = "Set Reference Image"
 item_2/id = 2
+item_3/text = "Mask Enabled"
+item_3/checkable = 1
+item_3/id = 3
 
+[connection signal="mouse_entered" from="MainPanel" to="." method="lock_zoom"]
+[connection signal="mouse_exited" from="MainPanel" to="." method="unlock_zoom"]
 [connection signal="pressed" from="MainPanel/PageControl/HBoxContainer/Leftmost" to="." method="page_leftmost"]
 [connection signal="pressed" from="MainPanel/PageControl/HBoxContainer/Left" to="." method="page_decrement"]
 [connection signal="text_changed" from="MainPanel/PageControl/HBoxContainer/TextEdit" to="." method="page_input"]
@@ -262,3 +267,4 @@ item_2/id = 2
 [connection signal="pressed" from="Tools/ToolContainer/Draw" to="." method="tool_brush"]
 [connection signal="pressed" from="Tools/ToolContainer/Erase" to="." method="tool_erase"]
 [connection signal="id_pressed" from="Panel/MenuBar/PopupFile" to="." method="file_tool_pressed"]
+[connection signal="id_pressed" from="Panel/MenuBar/PopupTools" to="." method="tools_tool_pressed"]
