@@ -1,6 +1,6 @@
 extends Window
 
-const DEF_SCRIPT_SAVE_PATH : String = "res://rulesets/"
+const DEF_SCRIPT_SAVE_PATH : String = "user://rulesets/"
 const DEF_SCRIPT_NAME : String = "ruleset.gd"
 
 
@@ -36,10 +36,12 @@ func unfocus() -> void:
 
 
 func save_script() -> void:
+	if Globals.ruleset_path == "":
+		import_get_path()
 	var text : String = $Bl/Code.text
 	if !text.begins_with("extends Ruleset"):
 		text = "extends Ruleset\n" + text
-	var dir = DirAccess.open("res://")
+	var dir = DirAccess.open("user://")
 	if !dir.dir_exists(DEF_SCRIPT_SAVE_PATH):
 		dir.make_dir(DEF_SCRIPT_SAVE_PATH)
 	
@@ -75,6 +77,24 @@ func import() -> void:
 	file_dialog.close_requested.connect(close_file_dialog)
 	add_child(file_dialog)
 	file_dialog.popup_centered()
+func import_get_path() -> void:
+	if file_dialog != null:
+		file_dialog.queue_free()
+	file_dialog = FileDialog.new()
+	file_dialog.use_native_dialog = true
+	file_dialog.access = FileDialog.ACCESS_FILESYSTEM
+	file_dialog.visible = false
+	file_dialog.filters = ["*.gd"]
+	file_dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
+	file_dialog.file_selected.connect(save_path)
+	file_dialog.close_requested.connect(close_file_dialog)
+	add_child(file_dialog)
+	file_dialog.popup_centered()
+
+func save_path(path) -> void:
+	var f = FileAccess.open(path, FileAccess.WRITE)
+	f.store_string("")
+	f.close()
 
 func close_file_dialog() -> void:
 	if file_dialog != null:
