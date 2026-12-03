@@ -5,7 +5,8 @@ const DEF_PROVINCE : Dictionary = {
 	"name": "",
 	"owner": "",
 	"center": "",
-	"adjacencies": ""
+	"adjacencies": "",
+	"fucking bullshit": ""
 }
 
 var img : Image = null

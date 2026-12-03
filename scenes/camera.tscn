@@ -3,6 +3,5 @@
 [ext_resource type="Script" uid="uid://ea0r5v5o1q0b" path="res://src/camera.gd" id="1_5gn2c"]
 
 [node name="WorldCamera" type="Camera2D" unique_id=1342670805 groups=["worldcamera"]]
-position_smoothing_enabled = true
 position_smoothing_speed = 50.0
 script = ExtResource("1_5gn2c")

@@ -17,7 +17,7 @@ bg_color = Color(0.34407556, 0.34407583, 0.3440756, 0.15686275)
 [node name="UI" type="CanvasLayer" unique_id=1334034498 groups=["ui"]]
 script = ExtResource("1_nt7q6")
 
-[node name="MainPanel" type="Panel" parent="." unique_id=1943663584]
+[node name="MainPanel" type="Panel" parent="." unique_id=1363803065]
 anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
@@ -29,12 +29,11 @@ grow_vertical = 2
 
 [node name="PageControl" type="Panel" parent="MainPanel" unique_id=381323481]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = -8.0
-offset_bottom = 64.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 24.0
+offset_bottom = 24.0
 grow_horizontal = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainPanel/PageControl" unique_id=1816995933]
@@ -42,14 +41,11 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = -8.0
-offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Leftmost" type="Button" parent="MainPanel/PageControl/HBoxContainer" unique_id=1177537787]
+custom_maximum_size = Vector2(-1, 48)
 layout_mode = 2
 text = "<<"
 
@@ -61,7 +57,7 @@ text = "<"
 
 [node name="TextEdit" type="LineEdit" parent="MainPanel/PageControl/HBoxContainer" unique_id=1273212184]
 custom_minimum_size = Vector2(48, 0)
-custom_maximum_size = Vector2(48, -1)
+custom_maximum_size = Vector2(48, 38)
 layout_mode = 2
 text = "0"
 alignment = 1
@@ -69,11 +65,12 @@ max_length = 4
 
 [node name="Right" type="Button" parent="MainPanel/PageControl/HBoxContainer" unique_id=462380428]
 custom_minimum_size = Vector2(34, 0)
-custom_maximum_size = Vector2(-1, 46)
+custom_maximum_size = Vector2(-1, 38)
 layout_mode = 2
 text = ">"
 
 [node name="Rightmost" type="Button" parent="MainPanel/PageControl/HBoxContainer" unique_id=436553385]
+custom_maximum_size = Vector2(-1, 38)
 layout_mode = 2
 text = ">>"
 
@@ -82,7 +79,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 64.0
+offset_top = 48.0
 grow_horizontal = 2
 grow_vertical = 2
 

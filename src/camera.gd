@@ -1,6 +1,6 @@
 extends Camera2D
 
-const ZOOM_MIN = 0.25
+const ZOOM_MIN = 0.3
 const ZOOM_MAX = 20.0
 const ZOOM_CHANGE = 0.25
 
@@ -13,6 +13,9 @@ var map_bounds_min : Vector2 = Vector2.ZERO
 var map_bounds_max : Vector2 = Vector2.ZERO
 var can_move : bool = true
 var can_zoom : bool = true
+
+var is_dragging : bool = false
+var drag_origin : Vector2 = Vector2.ZERO
 
 var delta : float = 0.0
 
@@ -28,22 +31,36 @@ func _unhandled_input(event: InputEvent) -> void:
 		if !can_zoom:
 			return
 		if Input.is_action_just_pressed("zoom_in"):
-			zoom.x += ZOOM_CHANGE
-			zoom.y += ZOOM_CHANGE
+			change_zoom(ZOOM_CHANGE)
 			get_viewport().set_input_as_handled()
 		if Input.is_action_just_pressed("zoom_out"):
-			zoom.x -= ZOOM_CHANGE
-			zoom.y -= ZOOM_CHANGE
+			change_zoom(-ZOOM_CHANGE)
 			get_viewport().set_input_as_handled()
+
+func change_zoom(amount : float) -> void:
+	var bfr : Vector2 = get_global_mouse_position()
+	
+	zoom.x += amount
+	zoom.y += amount
+	zoom.x = clamp(zoom.x, ZOOM_MIN, ZOOM_MAX)
+	zoom.y = clamp(zoom.y, ZOOM_MIN, ZOOM_MAX)
+	
+	var aftr : Vector2 = get_global_mouse_position()
+	
+	
+	global_position += bfr - aftr
 
 func _process(p_d) -> void:
 	delta = p_d
 	if Input.is_action_just_pressed("map_drag"):
-		map_drag_last_pos = get_global_mouse_position()
-	if !Input.is_action_just_pressed("map_drag") and Input.is_action_pressed("map_drag"):
-		var pos_dif : Vector2 = map_drag_last_pos - get_global_mouse_position()
-		global_position += pos_dif
-		map_drag_last_pos = get_global_mouse_position()
+		is_dragging = true
+		drag_origin = get_global_mouse_position()
+	elif Input.is_action_just_released("map_drag"):
+		is_dragging = false
+
+	if is_dragging:
+		var current_world_pos := get_global_mouse_position()
+		global_position += drag_origin - current_world_pos
 	if !can_move:
 		return
 	if Input.is_action_pressed("down"):
@@ -64,8 +81,6 @@ func _process(p_d) -> void:
 	_clamp_param()
 
 func _clamp_param() -> void:
-	zoom.x = clamp(zoom.x, ZOOM_MIN, ZOOM_MAX)
-	zoom.y = clamp(zoom.y, ZOOM_MIN, ZOOM_MAX)
 	if map_bounds_min != Vector2.ZERO || map_bounds_max != Vector2.ZERO:
 		global_position.x = clamp(global_position.x, map_bounds_min.x, map_bounds_max.x)
 		global_position.y = clamp(global_position.y, map_bounds_min.x, map_bounds_max.y)

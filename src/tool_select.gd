@@ -24,6 +24,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.is_pressed() and app.img != null:
 			var pos = get_global_mouse_position()
+			var sz = app.img.get_size()
+			if pos.x < 0 or pos.x > sz.x:
+				clicked.emit(-1)
+				return
+			if pos.y < 0 or pos.y > sz.y:
+				clicked.emit(-1)
+				return
 			var color = app.img.get_pixel(pos.x, pos.y)
 			clicked.emit(col_to_id(color))
 

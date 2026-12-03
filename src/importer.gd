@@ -40,9 +40,22 @@ func file_selected(path) -> void:
 	else:
 		var f = FileAccess.open(path, FileAccess.READ)
 		var provinces = JSON.parse_string(f.get_as_text())
+		f.close()
+		parse_schema(provinces)
 		Globals.provinces = provinces.provinces
 		get_tree().call_group("ui", "create_province_info")
 		get_tree().call_group("app", "regenerate_color_image")
+
+func parse_schema(data : Dictionary) -> void:
+	var provinces : Array = data.provinces
+	for province in provinces:
+		var keys = province.keys()
+		for key in keys:
+			var type = typeof(province[key])
+			if (type == Variant.Type.TYPE_DICTIONARY) or (type == Variant.Type.TYPE_ARRAY):
+				var swap : String = str(province[key])
+				swap = "#" + swap
+				province[key] = swap
 
 func close_dialog() -> void:
 	if file_dialog != null:

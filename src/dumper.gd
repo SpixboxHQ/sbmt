@@ -12,7 +12,6 @@ func dump(path : String) -> void:
 		"provinces": Globals.provinces.duplicate(true)
 	}
 	
-	
 	for province in to_dump.provinces:
 		var keys = province.keys()
 		for key in keys:
@@ -28,7 +27,7 @@ func dump(path : String) -> void:
 					province[key].push_back(int(parsed_value))
 	
 	var dump_text = JSON.stringify(to_dump, " ")
-	process_complex_types(dump_text)
+	dump_text = process_complex_types(dump_text)
 	
 	f.store_string(dump_text)
 	f.close()
