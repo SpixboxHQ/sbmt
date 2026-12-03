@@ -77,6 +77,7 @@ func import() -> void:
 	file_dialog.close_requested.connect(close_file_dialog)
 	add_child(file_dialog)
 	file_dialog.popup_centered()
+
 func import_get_path() -> void:
 	if file_dialog != null:
 		file_dialog.queue_free()

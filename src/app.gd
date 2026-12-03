@@ -135,6 +135,7 @@ func stamp(pos : Vector2, brush: Texture2D) -> void:
 				else:
 					set_img_pixel(pos.x + m_x, pos.y + m_y, current_color)
 	
+	changes_made()
 	$Map.texture.update(img)
 
 func shift_color_map_left(id : int) -> void:
@@ -211,6 +212,7 @@ func stamp_line(posa : Vector2i, posb : Vector2i, brush : Texture2D) -> void:
 						erase_img_pixelv(pixel)
 					else:
 						set_img_pixelv(pixel, current_color)
+	changes_made()
 	$Map.texture.update(img)
 
 func erase_img_pixel(posx, posy) -> void:
@@ -226,10 +228,8 @@ func erase_img_pixel(posx, posy) -> void:
 		var cur_id = color_to_id(cur_col)
 		if cur_id == Globals.selected_province:
 			img.set_pixel(posx, posy, erase_color)
-			changes_made()
 	else:
 		img.set_pixel(posx, posy, erase_color)
-		changes_made()
 
 func erase_img_pixelv(pos) -> void:
 	if img == null:
@@ -244,10 +244,8 @@ func erase_img_pixelv(pos) -> void:
 		var cur_id = color_to_id(cur_col)
 		if cur_id == Globals.selected_province:
 			img.set_pixelv(pos, erase_color)
-			changes_made()
 	else:
 		img.set_pixelv(pos, erase_color)
-		changes_made()
 
 func set_img_pixel(posx, posy, color) -> void:
 	var sz = img.get_size()
@@ -258,10 +256,8 @@ func set_img_pixel(posx, posy, color) -> void:
 	var is_transp = img.get_pixel(posx, posy).a < 0.1
 	if is_transp:
 		img.set_pixel(posx, posy, color)
-		changes_made()
 	elif !mask_mode:
 		img.set_pixel(posx, posy, color)
-		changes_made()
 
 func set_img_pixelv(pos, color) -> void:
 	var sz = img.get_size()
@@ -272,10 +268,8 @@ func set_img_pixelv(pos, color) -> void:
 	var is_transp = img.get_pixel(pos.x, pos.y).a < 0.1
 	if is_transp:
 		img.set_pixel(pos.x, pos.y, color)
-		changes_made()
 	elif !mask_mode:
 		img.set_pixel(pos.x, pos.y, color)
-		changes_made()
 
 func province_selected() -> void:
 	current_color = id_to_color(Globals.selected_province)
