@@ -253,7 +253,6 @@ item_2/text = "Set Reference Image"
 item_2/id = 2
 item_3/text = "Province Schema Merger"
 item_3/id = 4
-item_3/disabled = true
 item_4/text = "Mask Enabled"
 item_4/checkable = 1
 item_4/id = 3

@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://52tqkrur22m6"]
+
+[ext_resource type="Script" uid="uid://bjvd2tqporbx6" path="res://src/schema_merger.gd" id="1_2ukut"]
+[ext_resource type="Texture2D" uid="uid://cohebqc3wr4gh" path="res://resource/ui/folder.png" id="1_w2rux"]
+[ext_resource type="Texture2D" uid="uid://bntbp7puk8mle" path="res://resource/ui/folder_hover.png" id="2_2ukut"]
+
+[node name="SchemaMerger" type="Window" unique_id=147831006 groups=["dictmerger"]]
+oversampling_override = 1.0
+title = "Schema Merger"
+position = Vector2i(0, 36)
+size = Vector2i(480, 240)
+visible = false
+unresizable = true
+force_native = true
+script = ExtResource("1_2ukut")
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=1502250650]
+offset_left = 8.0
+offset_top = 148.0
+offset_right = 464.0
+offset_bottom = 179.0
+
+[node name="Folder" type="TextureButton" parent="LineEdit" unique_id=1722619068]
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -47.5
+offset_right = -2.0
+offset_bottom = -17.5
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = ExtResource("1_w2rux")
+texture_hover = ExtResource("2_2ukut")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="LineEdit" unique_id=1487935728]
+layout_mode = 0
+offset_top = -24.0
+offset_right = 40.0
+offset_bottom = -1.0
+text = "Province Schema B"
+
+[node name="Label" type="Label" parent="." unique_id=922807029]
+custom_maximum_size = Vector2(464, -1)
+offset_left = 8.0
+offset_top = 28.0
+offset_right = 472.0
+offset_bottom = 103.0
+text = "Merge two provinces schemas. By default, this will use the merge function provided by Godot dictionaries. You can override this behavior in your ruleset."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Cancel" type="Button" parent="." unique_id=1214722044]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -12.0
+offset_right = -8.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Cancel
+"
+
+[node name="Merge" type="Button" parent="." unique_id=1175234595]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -144.0
+offset_top = -36.0
+offset_right = -87.0
+offset_bottom = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+disabled = true
+text = "Merge"
+
+[connection signal="close_requested" from="." to="." method="close"]
+[connection signal="pressed" from="LineEdit/Folder" to="." method="open_file_dialog"]
+[connection signal="pressed" from="Cancel" to="." method="close"]
+[connection signal="pressed" from="Merge" to="." method="merge"]

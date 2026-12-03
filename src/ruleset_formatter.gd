@@ -17,11 +17,11 @@ func close() -> void:
 
 
 func format() -> void:
-	var index = 0
-	for province in Globals.provinces:
+	var index = Globals.provinces.size() - 1
+	while index >= 0:
 		Globals.ruleset.index = index
-		Globals.ruleset.format(province)
-		index += 1
+		Globals.ruleset.format(Globals.provinces[index])
+		index -= 1
 	get_tree().call_group("ui", "create_province_info")
 
 
@@ -61,6 +61,7 @@ func set_global_ruleset() -> void:
 	var script = load(Globals.ruleset_path)
 	
 	Globals.ruleset.set_script(script)
+	Globals.ruleset.app = get_tree().get_first_node_in_group("app")
 	Globals.ruleset.on_load()
 
 var file_dialog : FileDialog = null
@@ -93,6 +94,7 @@ func import_get_path() -> void:
 	file_dialog.popup_centered()
 
 func save_path(path) -> void:
+	Globals.ruleset_path = path
 	var f = FileAccess.open(path, FileAccess.WRITE)
 	f.store_string("")
 	f.close()
@@ -104,8 +106,13 @@ func close_file_dialog() -> void:
 
 func import_script(path) -> void:
 	Globals.ruleset_path = path
-	var f = FileAccess.open(path, FileAccess.READ)
-	$Bl/Code.text = f.get_as_text()
+	var f = FileAccess.open(path, FileAccess.READ_WRITE)
+	var text = f.get_as_text()
+	$Bl/Code.text = text
+	if !text.begins_with("extends Ruleset"):
+		text = "extends Ruleset\n\n" + text
+		f.store_string(text)
+	
 	f.close()
 	set_global_ruleset()
 	close_file_dialog()

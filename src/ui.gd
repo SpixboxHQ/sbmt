@@ -8,6 +8,7 @@ const MAP_CREATOR : PackedScene = preload("res://scenes/map_creator.tscn")
 const RULESET_FORMATTER : PackedScene = preload("res://scenes/ruleset_formatter.tscn")
 const REFERENCE_SETTINGS : PackedScene = preload("res://scenes/set_reference_image.tscn")
 const ADJACENCY_CALCULATOR : PackedScene = preload("res://scenes/adjacency_calculator.tscn")
+const DICT_MERGER : PackedScene = preload("res://scenes/schema_merger.tscn")
 
 
 var page : int = 0
@@ -139,6 +140,10 @@ func open_calculator() -> void:
 	get_tree().call_group("adjacencycalculator", "queue_free")
 	add_child(ADJACENCY_CALCULATOR.instantiate())
 
+func open_merger() -> void:
+	get_tree().call_group("dictmerger", "queue_free")
+	add_child(DICT_MERGER.instantiate())
+
 func file_tool_pressed(id: int) -> void:
 	match id:
 		0:
@@ -166,6 +171,8 @@ func tools_tool_pressed(id : int) -> void:
 			# mask mode
 			$Panel/MenuBar/PopupTools.set("item_3/checked", !$Panel/MenuBar/PopupTools.get("item_3/checked"))
 			get_tree().call_group("app", "flip_mask_mode")
+		4:
+			open_merger()
 
 func tool_select() -> void:
 	$Tools/ToolContainer/Select.disabled = true
