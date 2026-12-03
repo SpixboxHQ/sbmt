@@ -13,6 +13,7 @@ func create_map_image() -> void:
 	
 	var img = Image.create_empty(w, h, false, Image.FORMAT_RGBA8)
 	get_tree().set_group("app", "img", img)
+	get_tree().call_group("app", "changed_made")
 	get_tree().call_group("app", "set_map_image")
 	get_tree().call_group("app", "set_map_texture")
 
@@ -22,6 +23,7 @@ func create_province_schema() -> void:
 	for i in amount:
 		Globals.provinces[i] = app.DEF_PROVINCE.duplicate()
 	get_tree().call_group("ui", "create_province_info")
+	get_tree().call_group("app", "changed_made")
 	get_tree().call_group("app", "regenerate_color_image")
 
 

@@ -2,24 +2,35 @@
 
 [ext_resource type="Script" uid="uid://tlmn7tkaoof" path="res://src/ruleset_formatter.gd" id="1_kavll"]
 
-[sub_resource type="CodeHighlighter" id="CodeHighlighter_4p4ec"]
-number_color = Color(0.6445146, 0.7612441, 0.9972319, 1)
-symbol_color = Color(0.3943528, 0.39435276, 0.39435276, 1)
-function_color = Color(1, 1, 1, 1)
-member_variable_color = Color(1, 0.45490196, 0.3882353, 1)
+[sub_resource type="CodeHighlighter" id="CodeHighlighter_kavll"]
+number_color = Color(0.6313726, 1, 0.8784314, 1)
+symbol_color = Color(0.28485027, 0.28485027, 0.28485027, 1)
+function_color = Color(0.3882353, 0.87058824, 0.96862745, 1)
+member_variable_color = Color(0.7372549, 0.8784314, 1, 1)
 keyword_colors = {
-"adjacencies": Color(1, 0.45490196, 0.3882353, 1),
-"center": Color(1, 0.45490196, 0.3882353, 1),
-"if": Color(0.9648499, 0.37512842, 0.5617565, 1),
-"index": Color(1, 0.45490196, 0.3882353, 1),
-"name": Color(1, 0.45490196, 0.3882353, 1),
-"owner": Color(1, 0.45490196, 0.3882353, 1),
-"remove": Color(0.9647059, 0.3764706, 0.56078434, 1),
-"repeat": Color(0.9647059, 0.3764706, 0.56078434, 1)
+"Array": Color(0.25882354, 1, 0.7607843, 1),
+"Dictionary": Color(0.25882354, 1, 0.7607843, 1),
+"Ruleset": Color(0.25882354, 1, 0.7607843, 1),
+"String": Color(0.25882354, 1, 0.7607843, 1),
+"bool": Color(0.25882354, 1, 0.7607843, 1),
+"const": Color(1, 0.4392157, 0.52156866, 1),
+"elif": Color(1, 0.4392157, 0.52156866, 1),
+"else": Color(1, 0.4392157, 0.52156866, 1),
+"extends": Color(1, 0.4392157, 0.52156866, 1),
+"float": Color(0.25882354, 1, 0.7607843, 1),
+"for": Color(1, 0.4392157, 0.52156866, 1),
+"func": Color(1, 0.4392157, 0.52156866, 1),
+"if": Color(1, 0.4392157, 0.52156866, 1),
+"in": Color(1, 0.4392157, 0.52156866, 1),
+"index": Color(1, 0.4392157, 0.52156866, 1),
+"int": Color(0.25882354, 1, 0.7607843, 1),
+"pass": Color(1, 0.54901963, 0.8, 1),
+"return": Color(1, 0.4392157, 0.52156866, 1),
+"void": Color(0.25882354, 1, 0.7607843, 1)
 }
 color_regions = {
-"\" \"": Color(0.97168523, 0.6238899, 0.23973683, 1),
-"// ;": Color(0.38675654, 0.38675663, 0.3867566, 1)
+"\" \"": Color(1, 0.92941177, 0.6313726, 1),
+"#": Color(0.25490198, 0.25490198, 0.25490198, 1)
 }
 
 [node name="RulesetFormatter" type="Window" unique_id=626709379 groups=["rulesetformatter"]]
@@ -53,9 +64,14 @@ offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 32
-syntax_highlighter = SubResource("CodeHighlighter_4p4ec")
+text = "# Type your ruleset in here"
+syntax_highlighter = SubResource("CodeHighlighter_kavll")
+draw_tabs = true
 gutters_draw_line_numbers = true
 code_completion_enabled = true
+indent_automatic = true
+auto_brace_completion_enabled = true
+auto_brace_completion_highlight_matching = true
 
 [node name="Label" type="Label" parent="Bl" unique_id=1077790395]
 layout_mode = 1
@@ -65,38 +81,51 @@ offset_bottom = 23.0
 text = "Ruleset:"
 
 [node name="Settings" type="Panel" parent="." unique_id=806898430]
-self_modulate = Color(1, 1, 1, 0.35686275)
+self_modulate = Color(1, 1, 1, 0.627451)
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -272.0
 offset_top = 44.0
 offset_right = -8.0
-offset_bottom = 172.0
+offset_bottom = 164.0
 grow_horizontal = 0
+
+[node name="Save" type="Button" parent="Settings" unique_id=1997070751]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -96.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+text = "Save"
 
 [node name="Import" type="Button" parent="Settings" unique_id=94859490]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -116.0
-offset_top = 8.0
-offset_right = 101.0
-offset_bottom = 50.0
+offset_left = -108.0
+offset_top = 64.0
+offset_right = 109.0
+offset_bottom = 106.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 24
-text = "Import ruleset file"
+text = "Open Ruleset Script"
 
 [node name="Format" type="Button" parent="Settings" unique_id=1681931988]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -100.0
-offset_top = 72.0
-offset_right = 92.0
-offset_bottom = 114.0
+offset_left = -92.0
+offset_top = 152.0
+offset_right = 100.0
+offset_bottom = 194.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 24
 text = "Format"
@@ -104,4 +133,6 @@ text = "Format"
 [connection signal="close_requested" from="." to="." method="close"]
 [connection signal="focus_entered" from="." to="." method="focus"]
 [connection signal="focus_exited" from="." to="." method="unfocus"]
+[connection signal="pressed" from="Settings/Save" to="." method="save_script"]
+[connection signal="pressed" from="Settings/Import" to="." method="import"]
 [connection signal="pressed" from="Settings/Format" to="." method="format"]

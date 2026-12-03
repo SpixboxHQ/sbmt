@@ -6,16 +6,20 @@ var focus : int = -1
 
 func prompt_map() -> void:
 	if file_dialog != null:
-		return
+		file_dialog.queue_free()
 	focus = 0
 	open_file()
 
 func prompt_schema() -> void:
 	if file_dialog != null:
-		return
+		file_dialog.queue_free()
 	focus = 1
 	open_file()
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		if Input.is_action_just_pressed("close_window"):
+			close_requested()
 
 func open_file() -> void:
 	file_dialog = FileDialog.new()
@@ -24,6 +28,10 @@ func open_file() -> void:
 	file_dialog.file_selected.connect(file_selected)
 	file_dialog.close_requested.connect(close_dialog)
 	file_dialog.access = FileDialog.ACCESS_FILESYSTEM
+	if focus == 0:
+		file_dialog.filters = ["*.png"]
+	else:
+		file_dialog.filters = ["*.json"]
 	add_child(file_dialog)
 	file_dialog.popup_file_dialog()
 

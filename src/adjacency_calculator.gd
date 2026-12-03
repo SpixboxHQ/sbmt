@@ -47,16 +47,23 @@ func process_pixel(pos : Vector2i) -> void:
 	previous_id = current_id
 
 func pixel_change_detected(pos : Vector2i, current_id : int) -> void:
-	var adjacents : PackedColorArray = [
-		province_map.get_pixel(pos.x - 1, pos.y), # left
-		province_map.get_pixel(pos.x, pos.y - 1), # up
-		province_map.get_pixel(pos.x + 1, pos.y), # right
-		province_map.get_pixel(pos.x, pos.y + 1), # down
-		province_map.get_pixel(pos.x - 1, pos.y -1), # up left
-		province_map.get_pixel(pos.x + 1, pos.y -1), # up right
-		province_map.get_pixel(pos.x + 1, pos.y + 1), # down right
-		province_map.get_pixel(pos.x - 1, pos.y + 1) # down left
+	var neighbors : PackedVector2Array = [
+		Vector2(pos.x - 1, pos.y), # left
+		Vector2(pos.x, pos.y - 1), # up
+		Vector2(pos.x + 1, pos.y), # right
+		Vector2(pos.x, pos.y + 1), # down
+		Vector2(pos.x - 1, pos.y -1), # up left
+		Vector2(pos.x + 1, pos.y -1), # up right
+		Vector2(pos.x + 1, pos.y + 1), # down right
+		Vector2(pos.x - 1, pos.y + 1) # down left
 	]
+	var adjacents : PackedColorArray = []
+	var sz : Vector2i = province_map.get_size()
+	
+	for neighbor in neighbors:
+		if (neighbor.x > 0 and neighbor.x < sz.x) and (neighbor.y > 0 and neighbor.y < sz.y):
+			adjacents.push_back(province_map.get_pixelv(neighbor))
+	
 	for edge in adjacents:
 		var id = col_to_id(edge)
 		if id != current_id:

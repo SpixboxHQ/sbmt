@@ -16,6 +16,12 @@ func _ready() -> void:
 	if expand_on_ready:
 		expand()
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		if Input.is_action_just_pressed("delete") and expanded:
+			delete()
+			get_viewport().set_input_as_handled()
+
 func set_text(p_id : int = -1, p_name : String = "null") -> void:
 	if p_id != -1:
 		id = p_id
@@ -51,6 +57,7 @@ func value_changed(key : String, value : String) -> void:
 	var province : Dictionary = Globals.provinces[id]
 	if province.has(key):
 		province[key] = value
+		get_tree().call_group("app", "changes_made")
 
 func expand() -> void:
 	Globals.selected_province = id
@@ -70,3 +77,7 @@ func shrink() -> void:
 
 func name_changed(_k : String, value: String) -> void:
 	set_text(-1, value)
+
+
+func delete() -> void:
+	get_tree().call_group("app", "remove_province", id)

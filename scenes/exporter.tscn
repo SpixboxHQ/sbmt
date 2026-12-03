@@ -6,7 +6,7 @@
 
 [node name="Exporter" type="Window" unique_id=1869464849 groups=["exporter"]]
 oversampling_override = 1.0
-title = "Export"
+title = "Save As"
 position = Vector2i(640, 480)
 size = Vector2i(480, 320)
 visible = false

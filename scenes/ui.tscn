@@ -230,28 +230,32 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_xlq6p")
 title = "File"
 size = Vector2i(202, 100)
 prefer_native_menu = true
-item_count = 3
-item_0/text = "New Map/Schema"
+item_count = 4
+item_0/text = "New Map/Schema (CTRL +  N)"
 item_0/id = 0
-item_1/text = "Open Map/Schema"
+item_1/text = "Open Map/Schema (CTRL + O)"
 item_1/id = 2
-item_2/text = "Export"
+item_2/text = "Save As"
 item_2/id = 1
+item_3/text = "Save (CTRL + S)"
+item_3/id = 3
 
 [node name="PopupTools" type="PopupMenu" parent="Panel/MenuBar" unique_id=1627065252]
 title = "Tools"
 size = Vector2i(202, 100)
 prefer_native_menu = true
-item_count = 4
+item_count = 5
 item_0/text = "Adjacency Calculator"
 item_0/id = 0
 item_1/text = "Ruleset Formatter"
 item_1/id = 1
 item_2/text = "Set Reference Image"
 item_2/id = 2
-item_3/text = "Mask Enabled"
-item_3/checkable = 1
-item_3/id = 3
+item_3/text = "Province Schema Merger"
+item_3/id = 4
+item_4/text = "Mask Enabled"
+item_4/checkable = 1
+item_4/id = 3
 
 [connection signal="mouse_entered" from="MainPanel" to="." method="lock_zoom"]
 [connection signal="mouse_exited" from="MainPanel" to="." method="unlock_zoom"]

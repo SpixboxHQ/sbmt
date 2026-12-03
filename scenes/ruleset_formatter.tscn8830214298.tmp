@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://d0x3cswl3lnx1"]
+
+[ext_resource type="Script" uid="uid://tlmn7tkaoof" path="res://src/ruleset_formatter.gd" id="1_kavll"]
+
+[sub_resource type="CodeHighlighter" id="CodeHighlighter_kavll"]
+number_color = Color(0.6313726, 1, 0.8784314, 1)
+symbol_color = Color(0.28485027, 0.28485027, 0.28485027, 1)
+function_color = Color(0.3882353, 0.87058824, 0.96862745, 1)
+member_variable_color = Color(0.7372549, 0.8784314, 1, 1)
+keyword_colors = {
+"Array": Color(0.25882354, 1, 0.7607843, 1),
+"Dictionary": Color(0.25882354, 1, 0.7607843, 1),
+"String": Color(0.25882354, 1, 0.7607843, 1),
+"bool": Color(0.25882354, 1, 0.7607843, 1),
+"float": Color(0.25882354, 1, 0.7607843, 1),
+"func": Color(1, 0.4392157, 0.52156866, 1),
+"index": Color(1, 0.4392157, 0.52156866, 1),
+"int": Color(0.25882354, 1, 0.7607843, 1),
+"pass": Color(1, 0.54901963, 0.8, 1),
+"void": Color(0.25882354, 1, 0.7607843, 1)
+}
+color_regions = {
+"\" \"": Color(1, 0.92941177, 0.6313726, 1),
+"#": Color(0.25490198, 0.25490198, 0.25490198, 1)
+}
+
+[node name="RulesetFormatter" type="Window" unique_id=626709379 groups=["rulesetformatter"]]
+oversampling_override = 1.0
+title = "Ruleset Formatter"
+position = Vector2i(0, 36)
+size = Vector2i(920, 920)
+visible = false
+force_native = true
+script = ExtResource("1_kavll")
+
+[node name="Bl" type="Control" parent="." unique_id=616538807]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 4.0
+offset_right = -224.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Code" type="CodeEdit" parent="Bl" unique_id=983891863]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 24.0
+offset_right = -56.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "# Type your ruleset in here"
+syntax_highlighter = SubResource("CodeHighlighter_kavll")
+draw_tabs = true
+gutters_draw_line_numbers = true
+code_completion_enabled = true
+indent_automatic = true
+auto_brace_completion_enabled = true
+auto_brace_completion_highlight_matching = true
+
+[node name="Label" type="Label" parent="Bl" unique_id=1077790395]
+layout_mode = 1
+offset_left = 8.0
+offset_right = 80.0
+offset_bottom = 23.0
+text = "Ruleset:"
+
+[node name="Settings" type="Panel" parent="." unique_id=806898430]
+self_modulate = Color(1, 1, 1, 0.627451)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -272.0
+offset_top = 44.0
+offset_right = -8.0
+offset_bottom = 164.0
+grow_horizontal = 0
+
+[node name="Save" type="Button" parent="Settings" unique_id=1997070751]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -96.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+text = "Save"
+
+[node name="Import" type="Button" parent="Settings" unique_id=94859490]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -108.0
+offset_top = 64.0
+offset_right = 109.0
+offset_bottom = 106.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+text = "Import ruleset file"
+
+[node name="Format" type="Button" parent="Settings" unique_id=1681931988]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -92.0
+offset_top = 152.0
+offset_right = 100.0
+offset_bottom = 194.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+text = "Format"
+
+[connection signal="close_requested" from="." to="." method="close"]
+[connection signal="focus_entered" from="." to="." method="focus"]
+[connection signal="focus_exited" from="." to="." method="unfocus"]
+[connection signal="pressed" from="Settings/Save" to="." method="save_script"]
+[connection signal="pressed" from="Settings/Format" to="." method="format"]

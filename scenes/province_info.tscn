@@ -56,4 +56,14 @@ anchor_right = 1.0
 offset_bottom = 32.0
 grow_horizontal = 2
 
+[node name="Delete" type="Button" parent="." unique_id=271483532]
+custom_maximum_size = Vector2(24, 16)
+layout_mode = 0
+offset_left = 208.0
+offset_right = 225.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0.57747746, 0.19033584, 0.12025217, 1)
+text = "x"
+
 [connection signal="pressed" from="Button" to="." method="pressed"]
+[connection signal="pressed" from="Delete" to="." method="delete"]

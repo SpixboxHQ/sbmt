@@ -31,9 +31,20 @@ func _unhandled_input(event: InputEvent) -> void:
 			tool_select()
 		if Input.is_action_just_released("hotkey_mask"):
 			tools_tool_pressed(3)
+		if Input.is_action_just_pressed("next_province"):
+			shift_province(1)
+		elif Input.is_action_just_pressed("previous_province"):
+			shift_province(-1)
+		if Input.is_action_just_pressed("open"):
+			open_importer()
+		if Input.is_action_just_pressed("new"):
+			open_map_creator()
 		get_viewport().set_input_as_handled()
 
-
+func shift_province(amount) -> void:
+	var seek : int = Globals.selected_province + amount
+	seek = clamp(seek, 0, Globals.provinces.size() - 1)
+	go_to_province(seek)
 
 func create_province_info() -> void:
 	get_tree().call_group("provinceinfo", "queue_free")
@@ -48,7 +59,7 @@ func create_province_info() -> void:
 
 func select_newest() -> void:
 	var infos := $MainPanel/ProvinceInfoContainer.get_children()
-	infos[infos.size() - 1].expand()
+	infos[infos.size() - 1].pressed()
 
 func change_page(p_page):
 	var prev_page : int = page
@@ -136,6 +147,8 @@ func file_tool_pressed(id: int) -> void:
 			open_exporter()
 		2:
 			open_importer()
+		3:
+			get_tree().call_group("app", "save")
 
 
 func tools_tool_pressed(id : int) -> void:

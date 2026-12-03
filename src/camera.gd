@@ -63,7 +63,7 @@ func _process(p_d) -> void:
 		global_position += drag_origin - current_world_pos
 	if !can_move:
 		return
-	if Input.is_action_pressed("down"):
+	if Input.is_action_pressed("down") and !Input.is_action_pressed("ctrl"):
 		position.y += camera_speed * delta
 		get_viewport().set_input_as_handled()
 	elif Input.is_action_pressed("up"):
